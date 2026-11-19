@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rate’O | Revolutionise Trust in the Job Market</title>
+<meta name="description" content="Discover workplaces, share anonymous reviews and find your next dream job, all in one place. Rate’O brings fair, verified reviews to the Nigerian workplace.">
+<script src="theme-init.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pre" aria-hidden="true"><div class="pre-in"><svg><use href="#logo"/></svg><b>Rate’O</b></div></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.9.7 3 2.2 3 4.7"/></symbol>
+<symbol id="build" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M3 21h18M8 8h1M8 12h1M8 16h1"/></symbol>
+<symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M7 7h4v5c0 3-1.5 5-4 5M15 7h4v5c0 3-1.5 5-4 5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></symbol>
+<symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 006 0zM19 7l-3 7a3.5 3.5 0 006 0z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+<symbol id="apple" viewBox="0 0 24 24"><path d="M12 3.500v11M7 10.500l5 5 5-5M5 20h14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3.500v17l15-8.500z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.500c0-.3.200-.5.500-.5z"/></symbol>
+<symbol id="xx" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+<symbol id="tt" viewBox="0 0 24 24"><path d="M14 3v11.500a3.500 3.500 0 11-3.500-3.500M14 3c.4 2.600 2 4.300 5 4.500"/></symbol>
+<symbol id="logo" viewBox="0 0 32 32"><path d="M8 27V6h9.500a6.500 6.500 0 010 13H8m9 0l7.500 8" fill="none" stroke="#F89C1C" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+ <div class="w nav">
+  <a class="logo" href="#home" aria-label="Rate’O home"><svg><use href="#logo"/></svg>Rate’O</a>
+  <nav class="links" aria-label="Main">
+   <a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-r">
+   <a class="login" href="https://app.rateo.ng/login">Log in</a>
+   <button class="theme" type="button" id="themeBtn" aria-label="Switch to dark mode" title="Switch theme"><svg class="i moon"><use href="#moon"/></svg><svg class="i sun"><use href="#sun"/></svg></button>
+   <a class="btn mag nav-cta" href="#download">Download app</a>
+   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#menu"/></svg></button>
+  </div>
+ </div>
+ <div class="menu" id="menu" hidden>
+  <a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  <a class="btn" href="#download">Download app</a>
+ </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="grid-bg" aria-hidden="true"></div><div class="sparks" aria-hidden="true"><i style="--x:6%;--s:12px;--t:13s;--d:-1s"></i><i style="--x:14%;--s:18px;--t:16s;--d:-6s"></i><i style="--x:24%;--s:10px;--t:12s;--d:-3s"></i><i style="--x:33%;--s:16px;--t:15s;--d:-9s"></i><i style="--x:45%;--s:12px;--t:17s;--d:-2s"></i><i style="--x:58%;--s:20px;--t:14s;--d:-7s"></i><i style="--x:67%;--s:11px;--t:12s;--d:-4s"></i><i style="--x:76%;--s:16px;--t:18s;--d:-10s"></i><i style="--x:86%;--s:13px;--t:13s;--d:-5s"></i><i style="--x:93%;--s:18px;--t:16s;--d:-8s"></i></div>
+ <div class="w hero-grid">
+  <div class="hero-copy">
+   <div class="pill rev"><b></b>Now live on iOS and Android</div>
+   <h1 aria-label="Revolutionise Trust in the Job Market"><span class="ln"><span style="--i:0">Revolutionise</span></span><span class="ln"><span style="--i:1"><span class="hl">Trust</span> in the</span></span><span class="ln"><span style="--i:2">Job Market</span></span></h1>
+   <p class="lead rev" style="--d:.16s">Discover workplaces, share anonymous reviews and find your next dream job, all in one place. Empowering better work experiences for everyone!</p>
+   <p class="rot rev" style="--d:.22s" aria-hidden="true"><span class="rot-w" id="rot"><i>Discover workplaces</i><i>Share anonymous reviews</i><i>Swipe through jobs</i><i>Hire with confidence</i></span></p>
+   <div class="stores rev" style="--d:.28s">
+    <a class="store mag" href="https://apps.apple.com/ng/app/rateo/id6745558274" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg><span><small>Download on the</small>App Store</span></a>
+    <a class="store mag" href="https://play.google.com/store/apps/details?id=com.rateo.mobile" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg><span><small>Get it on</small>Google Play</span></a>
+   </div>
+   <div class="proof rev" style="--d:.34s">
+    <div class="faces" id="faces1"></div>
+    <span>Professionals and companies building trust together. <b>Free to join.</b></span>
+   </div>
+  </div>
+
+  <div class="hero-visual rev" style="--d:.12s" id="heroVisual">
+   <div class="fallback-phone" id="fbPhone" aria-hidden="true">
+    <div class="phone"><div class="scr">
+     <div class="ph-top"><small>Hello, John</small><h4>Discover workplaces</h4><div class="srch"><svg class="i"><use href="#search"/></svg>Search companies</div></div>
+     <div class="ph-body"><h5>Top rated workplaces</h5>
+      <div class="cd"><div class="a" style="background:#123C38">GL</div><div><b>Greenfield Logistics</b><span>Lagos</span></div><em><svg class="i"><use href="#star"/></svg>4.8</em></div>
+      <div class="cd"><div class="a" style="background:#F89C1C;color:#141414">BF</div><div><b>Brightpath Finance</b><span>Abuja</span></div><em><svg class="i"><use href="#star"/></svg>4.7</em></div>
+      <div class="cd"><div class="a" style="background:#2B6F68">NH</div><div><b>Nova Health</b><span>Ibadan</span></div><em><svg class="i"><use href="#star"/></svg>4.6</em></div>
+     </div></div></div>
+   </div>
+   <canvas id="hero3d" aria-label="Interactive 3D Rate’O phone with floating stars" role="img"></canvas>
+   <div class="glass g1" data-depth="26"><div class="row"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><div><b>Verified review</b><span>From a past colleague</span></div></div></div>
+   <div class="glass g2" data-depth="40"><div class="row"><div class="ic or"><svg class="i"><use href="#bolt"/></svg></div><div><b>New match</b><span>Operations Lead · Abuja</span></div></div></div>
+   <div class="glass g3" data-depth="18"><b class="big"><span class="cnt" data-count="4.9" data-dec="1">4.9</span> <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></b><span>Average workplace rating</span></div>
+   <div class="hint" aria-hidden="true">Move your mouse to explore</div>
+  </div>
+ </div>
+<a class="cue" href="#why" aria-label="Scroll down"><i></i></a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-hidden="true"><div class="mq">
+ <span><i>Anonymous reviews</i><svg class="i"><use href="#star"/></svg><i>Data-powered ratings</i><svg class="i"><use href="#star"/></svg><i>Fair for everyone</i><svg class="i"><use href="#star"/></svg><i>Swipe to find jobs</i><svg class="i"><use href="#star"/></svg><i>Built for Nigeria</i><svg class="i"><use href="#star"/></svg></span>
+ <span><i>Anonymous reviews</i><svg class="i"><use href="#star"/></svg><i>Data-powered ratings</i><svg class="i"><use href="#star"/></svg><i>Fair for everyone</i><svg class="i"><use href="#star"/></svg><i>Swipe to find jobs</i><svg class="i"><use href="#star"/></svg><i>Built for Nigeria</i><svg class="i"><use href="#star"/></svg></span>
+</div></div>
+
+<!-- WHY / AUDIENCE -->
+<section id="why"><div class="w split">
+ <div>
+  <span class="eye rev">Why Rate’O</span>
+  <h2 class="rev" style="--d:.06s">Reimagining <span class="grad">trust</span> in the Nigerian workplace</h2>
+  <p class="sub rev" style="--d:.12s">Nigeria’s job market suffers from mistrust: poor work conditions for employees, unreliable hires for employers. Rate’O enables fair, verified reviews between professionals and companies, fostering trust and better work experiences.</p>
+  <div class="tabs rev" style="--d:.18s" role="tablist" aria-label="Choose your view">
+   <button role="tab" aria-selected="true" aria-controls="p-pro" id="t-pro">I’m a professional</button>
+   <button role="tab" aria-selected="false" aria-controls="p-emp" id="t-emp" tabindex="-1">I’m an employer</button>
+  </div>
+  <div class="tp rev" style="--d:.22s" id="p-pro" role="tabpanel" aria-labelledby="t-pro">
+   <ul class="ticks">
+    <li><svg class="i"><use href="#tick"/></svg>See honest reviews before you accept an offer</li>
+    <li><svg class="i"><use href="#tick"/></svg>Share your experience without exposing your identity</li>
+    <li><svg class="i"><use href="#tick"/></svg>Swipe through jobs that fit your values</li>
+   </ul>
+   <a class="btn mag" href="#download">Get the app <svg class="i"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="tp" id="p-emp" role="tabpanel" aria-labelledby="t-emp" hidden>
+   <ul class="ticks">
+    <li><svg class="i"><use href="#tick"/></svg>Hire people with a track record you can trust</li>
+    <li><svg class="i"><use href="#tick"/></svg>Build an employer brand candidates believe in</li>
+    <li><svg class="i"><use href="#tick"/></svg>Attract talent that fits your culture and stays</li>
+   </ul>
+   <a class="btn mag" href="https://app.rateo.ng/login">Start hiring <svg class="i"><use href="#arrow"/></svg></a>
+  </div>
+ </div>
+ <div class="why-vis rev" style="--d:.1s">
+  <div class="tilt photo-card" data-tilt>
+   <div class="ph-fallback"><svg class="i big"><use href="#users"/></svg></div>
+   <img src="https://framerusercontent.com/images/fkpv65lKKdtvIF48mlg3vudLyB0.png" alt="Colleagues building trust together" loading="lazy" onerror="this.remove()">
+   <div class="tag t1"><svg class="i"><use href="#shield"/></svg>Verified reviews</div>
+   <div class="tag t2"><svg class="i"><use href="#eyeoff"/></svg>Anonymous by design</div>
+  </div>
+ </div>
+</div></section>
+
+<div class="kin" aria-hidden="true">
+ <div class="kin-row" data-speed=".16" data-words="Trust|Fairness|Transparency|Community"></div>
+ <div class="kin-row" data-speed="-.16" data-words="Anonymous|Verified|Honest|Rated Fairly"></div>
+</div>
+
+<!-- FEATURES BENTO -->
+<section id="features" class="alt round"><div class="w">
+ <div class="hd center">
+  <span class="eye rev">Features</span>
+  <h2 class="rev" style="--d:.06s">What makes us the <span class="grad">best platform</span> for you</h2>
+  <p class="sub rev" style="--d:.12s">Everything you need to discover, review and choose better workplaces.</p>
+ </div>
+ <div class="bento">
+  <article class="bx b-trans spot rev" data-tilt>
+   <span class="eye">Transparency</span><h3>Fostering open, honest workplace relationships</h3>
+   <p>Real feedback from real colleagues, so surprises come before you sign, not after.</p>
+   <div class="quote-stack"><div><svg class="i"><use href="#quote"/></svg>Supportive team, clear goals and managers who actually listen.</div><div><svg class="i"><use href="#quote"/></svg>Salaries on time, every time. That alone says a lot.</div></div>
+  </article>
+  <article class="bx b-metric spot rev" style="--d:.08s" data-tilt>
+   <span class="eye">Precise metrics</span><h3>Data-powered ratings and reviews</h3>
+   <div class="metric"><span class="cnt" data-count="4.9" data-dec="1">4.9</span><span class="stars lg"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div>
+   <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 60 C40 55 60 40 100 44 S160 22 200 26 S260 8 300 6 L300 70 L0 70Z"/><path class="line" d="M0 60 C40 55 60 40 100 44 S160 22 200 26 S260 8 300 6"/></svg>
+  </article>
+  <article class="bx b-comm spot rev" data-tilt>
+   <span class="eye">Community</span><h3>Join the community of professionals and businesses</h3>
+   <div class="ring" id="ring"></div>
+  </article>
+  <article class="bx b-fair spot rev" style="--d:.08s" data-tilt>
+   <span class="eye">Fairness</span><h3>Driving fair employment practices across Nigeria</h3>
+   <div class="bars">
+    <div>Reliability<s style="--w:96%"></s><span>4.9</span></div>
+    <div>Teamwork<s style="--w:92%"></s><span>4.7</span></div>
+    <div>Management<s style="--w:88%"></s><span>4.5</span></div>
+    <div>Work-life balance<s style="--w:90%"></s><span>4.6</span></div>
+   </div>
+  </article>
+  <article class="bx b-anon spot rev" data-tilt>
+   <div class="ic-lg"><svg class="i"><use href="#lock"/></svg></div><h3>Anonymous by design</h3><p>Speak freely. Your voice shapes better workplaces while your identity stays protected.</p>
+  </article>
+  <article class="bx b-swipe spot rev" style="--d:.08s" data-tilt>
+   <div class="ic-lg"><svg class="i"><use href="#bolt"/></svg></div><h3>Swipe to find jobs</h3><p>Browse roles tailored to your preferences and workplaces that match your values.</p>
+  </article>
+ </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="dk how round" id="how-it-works">
+ <div class="how-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+ <div class="w">
+  <div class="hd center">
+   <span class="eye rev">How it works</span>
+   <h2 class="rev" style="--d:.06s">Step into the <span class="grad">Rate’O</span> experience</h2>
+   <p class="sub rev" style="--d:.12s">Four simple steps from sign-up to your first anonymous review. Tap, type and swipe: it all works right here.</p>
+  </div>
+  <div class="story" id="story" role="tablist" aria-label="Choose a step"><button class="sg" role="tab" data-s="0" aria-label="Step 1"><i></i></button><button class="sg" role="tab" data-s="1" aria-label="Step 2"><i></i></button><button class="sg" role="tab" data-s="2" aria-label="Step 3"><i></i></button><button class="sg" role="tab" data-s="3" aria-label="Step 4"><i></i></button></div>
+  <div class="how-grid" id="howGrid">
+   <div class="how-stage"><div class="stage-in" id="stage">
+    <div class="phone-wrap">
+     <div class="ringp" aria-hidden="true"></div>
+     <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="phone big"><div class="scr" id="screens">
+      <!-- 1 sign up -->
+      <div class="screen on" data-s="0">
+       <div class="s-h"><b>Sign up</b><small>Create your account</small></div>
+       <label class="fld">Full name<input id="sName" type="text" placeholder="Your name" readonly tabindex="-1"></label>
+       <label class="fld">Email<input id="sEmail" type="email" placeholder="you@example.com" readonly tabindex="-1"></label>
+       <label class="fld">Password<input id="sPass" type="password" placeholder="Create a password" readonly tabindex="-1"></label>
+       <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+       <button class="s-btn" type="button" id="sReg">Register</button>
+       <div class="or-line"><span>or sign in with</span></div>
+       <div class="soc"><i>G</i><i></i><i>f</i></div>
+       <div class="okv" id="okSign"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><b>Account created</b><span>Welcome to Rate’O</span></div>
+      </div>
+      <!-- 2 company -->
+      <div class="screen gr" data-s="1">
+       <div class="s-q">Lastly, what company do you work for?</div>
+       <div class="s-search"><svg class="i"><use href="#search"/></svg><span id="typed">Greenfield</span><u></u></div>
+       <ul class="s-list" id="cList">
+        <li data-c="Greenfield Logistics">Greenfield Logistics<span>Lagos</span></li>
+        <li data-c="Greenfield Foods">Greenfield Foods<span>Abuja</span></li>
+        <li data-c="Greenfield Energy">Greenfield Energy<span>Port Harcourt</span></li>
+       </ul>
+       <button class="s-btn or" type="button" id="cJoin">Join company</button>
+       <div class="okv" id="okJoin"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><b id="okJoinT">You’re in</b><span>Connect with your colleagues</span></div>
+      </div>
+      <!-- 3 swipe -->
+      <div class="screen sw" data-s="2">
+       <div class="s-h"><b>Swipe to find jobs</b><small id="swCount">3 roles today</small></div>
+       <div class="deck" id="deck"></div>
+       <div class="acts"><button type="button" id="swNo" aria-label="Skip job">✕</button><button type="button" id="swYes" class="m" aria-label="Match with job">✓</button></div>
+      </div>
+      <!-- 4 rate -->
+      <div class="screen gr" data-s="3">
+       <div class="dots-p"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+       <div class="s-q">What would you rate your company in terms of Career Growth?</div>
+       <div class="rate-stars" id="rateStars" role="radiogroup" aria-label="Rating"></div>
+       <div class="rate-lbl" id="rateLbl">Tap a star</div>
+       <button class="s-btn or" type="button" id="rateSend">Submit anonymously</button>
+       <div class="thanks" id="thanks"><svg class="i"><use href="#shield"/></svg><b>Thank you!</b><span>Your review is anonymous.</span><button type="button" class="again" id="replay">Replay the journey</button></div>
+      </div>
+     </div></div>
+     <div class="sats" aria-hidden="true"><div class="sat a" data-for="0"><svg class="i"><use href="#lock"/></svg>Identity protected</div><div class="sat b" data-for="0"><svg class="i"><use href="#check"/></svg>Account created</div><div class="sat a" data-for="1"><svg class="i"><use href="#build"/></svg>Company found</div><div class="sat b" data-for="1"><svg class="i"><use href="#users"/></svg>Join your colleagues</div><div class="sat a" data-for="2"><svg class="i"><use href="#bolt"/></svg>New match</div><div class="sat b" data-for="2"><svg class="i"><use href="#heart"/></svg>Fits your values</div><div class="sat a" data-for="3"><svg class="i"><use href="#star"/></svg>Review posted</div><div class="sat b" data-for="3"><svg class="i"><use href="#eyeoff"/></svg>Stays anonymous</div></div>
+    </div>
+    <div class="ctl">
+     <button type="button" class="cb" id="prev" aria-label="Previous step"><svg class="i"><use href="#arrow"/></svg></button>
+     <div class="ctl-t"><small id="ctlN">Step 1 of 4</small><b id="ctlT">Sign up</b></div>
+     <button type="button" class="cb" id="next" aria-label="Next step"><svg class="i"><use href="#arrow"/></svg></button>
+    </div>
+   </div></div>
+  <article class="hs l" data-s="0" tabindex="0" aria-label="Step 1: Sign up">
+   <div class="hs-top"><span class="hs-n">01</span><span class="hs-ic"><svg class="i"><use href="#user"/></svg></span></div>
+   <h3>Sign up</h3>
+   <p>Create your Rate’O account in minutes. It’s simple, secure, and designed to keep your identity protected.</p>
+   <ul class="hs-f"><li style="--k:0"><svg class="i"><use href="#tick"/></svg>Account ready in minutes</li><li style="--k:1"><svg class="i"><use href="#tick"/></svg>Secure sign-in</li><li style="--k:2"><svg class="i"><use href="#tick"/></svg>Your identity stays protected</li></ul>
+   <button class="hs-go" type="button" data-go="0">See it live <svg class="i"><use href="#arrow"/></svg></button>
+  </article>
+  <article class="hs r" data-s="1" tabindex="0" aria-label="Step 2: Join a company">
+   <div class="hs-top"><span class="hs-n">02</span><span class="hs-ic"><svg class="i"><use href="#build"/></svg></span></div>
+   <h3>Join a company</h3>
+   <p>Search for your workplace or add it if it’s not already on Rate’O. Connect with others in your organisation to grow the company community.</p>
+   <ul class="hs-f"><li style="--k:0"><svg class="i"><use href="#tick"/></svg>Search your workplace</li><li style="--k:1"><svg class="i"><use href="#tick"/></svg>Add it if it’s missing</li><li style="--k:2"><svg class="i"><use href="#tick"/></svg>Connect with colleagues</li></ul>
+   <button class="hs-go" type="button" data-go="1">See it live <svg class="i"><use href="#arrow"/></svg></button>
+  </article>
+  <article class="hs l" data-s="2" tabindex="0" aria-label="Step 3: Swipe to find jobs">
+   <div class="hs-top"><span class="hs-n">03</span><span class="hs-ic"><svg class="i"><use href="#bolt"/></svg></span></div>
+   <h3>Swipe to find jobs</h3>
+   <p>Looking for your next opportunity? Swipe through job listings tailored to your preferences and find workplaces that align with your values.</p>
+   <ul class="hs-f"><li style="--k:0"><svg class="i"><use href="#tick"/></svg>Listings tailored to you</li><li style="--k:1"><svg class="i"><use href="#tick"/></svg>Workplaces that match your values</li><li style="--k:2"><svg class="i"><use href="#tick"/></svg>Swipe right to match</li></ul>
+   <button class="hs-go" type="button" data-go="2">See it live <svg class="i"><use href="#arrow"/></svg></button>
+  </article>
+  <article class="hs r" data-s="3" tabindex="0" aria-label="Step 4: Give anonymous reviews">
+   <div class="hs-top"><span class="hs-n">04</span><span class="hs-ic"><svg class="i"><use href="#star"/></svg></span></div>
+   <h3>Give anonymous reviews</h3>
+   <p>Share honest and constructive feedback about your employer, workplace, or colleagues, anonymously. These insights help build a better work culture.</p>
+   <ul class="hs-f"><li style="--k:0"><svg class="i"><use href="#tick"/></svg>Honest and constructive</li><li style="--k:1"><svg class="i"><use href="#tick"/></svg>Fully anonymous</li><li style="--k:2"><svg class="i"><use href="#tick"/></svg>Builds a better work culture</li></ul>
+   <button class="hs-go" type="button" data-go="3">See it live <svg class="i"><use href="#arrow"/></svg></button>
+  </article>
+  </div>
+  <div class="how-cta rev"><a class="btn or mag" href="#download">Start your journey <svg class="i"><use href="#arrow"/></svg></a></div>
+ </div>
+</section>
+
+<!-- RATE DEMO -->
+<section id="demo"><div class="w demo">
+ <div>
+  <span class="eye rev">Try the rating</span>
+  <h2 class="rev" style="--d:.06s">Rate a workplace in <span class="grad">ten seconds</span></h2>
+  <p class="sub rev" style="--d:.12s">Slide each category and watch the overall Rate’O score update. This is how your honest feedback turns into data that helps everyone choose better.</p>
+  <div class="sliders rev" style="--d:.18s" id="sliders"></div>
+ </div>
+ <div class="score-card rev tilt" style="--d:.12s" data-tilt>
+  <div class="dial" id="dial" style="--p:0"><div class="dial-in"><b id="dialN">0.0</b><span id="dialL">Slide to rate</span></div></div>
+  <div class="stars lg" id="dialStars"></div>
+  <a class="btn mag" href="#download">Rate for real in the app <svg class="i"><use href="#arrow"/></svg></a>
+  <small>Demo only. Nothing is saved.</small>
+ </div>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="alt round" id="reviews"><div class="w">
+ <div class="hd center">
+  <span class="eye rev">Reviews</span>
+  <h2 class="rev" style="--d:.06s">Feel free to share your <span class="grad">thoughts!</span></h2>
+  <p class="sub rev" style="--d:.12s">Unleash your inner self and leave authentic, anonymous reviews about your current or previous employer, or colleagues. Your voice helps shape better work experiences for everyone while protecting your identity.</p>
+ </div>
+</div>
+<div class="rv-rows" aria-label="Sample anonymous reviews">
+ <div class="rv-row"><div class="rv-track" id="rvA"></div></div>
+ <div class="rv-row rev-dir"><div class="rv-track" id="rvB"></div></div>
+</div>
+<p class="note">Sample reviews shown for illustration.</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" hidden><div class="w">
+ <div class="hd center"><span class="eye">In the app</span><h2>See Rate’O in action</h2></div>
+</div>
+<div class="gal"><div class="gal-track" id="galTrack"></div></div>
+</section>
+
+<!-- EMPLOYERS -->
+<section id="employers"><div class="w">
+ <div class="emp tilt rev" data-tilt>
+  <div class="emp-copy">
+   <span class="eye">For employers</span>
+   <h2>Hire people you can actually trust.</h2>
+   <p>Reach professionals who check reviews before they apply, and compare candidates with verified ratings, not just a CV.</p>
+   <ul class="ticks lt">
+    <li><svg class="i"><use href="#tick"/></svg>Post roles and reach active job seekers</li>
+    <li><svg class="i"><use href="#tick"/></svg>Claim your company page and build your brand</li>
+    <li><svg class="i"><use href="#tick"/></svg>Free to get started</li>
+   </ul>
+   <a class="btn or mag" href="https://app.rateo.ng/login">Start hiring <svg class="i"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="emp-vis" aria-hidden="true">
+   <div class="ec e1"><div class="av">AO</div><div><b>Adaeze O.</b><span>Product Manager</span></div><em><svg class="i"><use href="#star"/></svg>4.9</em></div>
+   <div class="ec e2"><div class="av o">TB</div><div><b>Tunde B.</b><span>Software Engineer</span></div><em><svg class="i"><use href="#star"/></svg>4.8</em></div>
+   <div class="ec e3"><div class="av g">CE</div><div><b>Chioma E.</b><span>Operations Lead</span></div><em><svg class="i"><use href="#star"/></svg>4.7</em></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" class="alt round"><div class="w faq-w">
+ <div>
+  <span class="eye rev">FAQ</span>
+  <h2 class="rev" style="--d:.06s">Questions, answered</h2>
+  <p class="sub rev" style="--d:.12s">Can’t find what you need? Send us a message below and we’ll get back to you.</p>
+ </div>
+ <div class="fq rev" style="--d:.1s">
+  <details open><summary>What is Rate’O?<span><svg class="i"><use href="#plus"/></svg></span></summary><p>Rate’O is a platform where professionals and companies share fair, verified reviews of each other. Discover workplaces, leave anonymous reviews and find your next job, all in one place.</p></details>
+  <details><summary>Are reviews really anonymous?<span><svg class="i"><use href="#plus"/></svg></span></summary><p>Yes. You can leave authentic reviews about your employer or colleagues while your identity stays protected.</p></details>
+  <details><summary>Is Rate’O free to use?<span><svg class="i"><use href="#plus"/></svg></span></summary><p>The app is free to download and you can create your account in minutes.</p></details>
+  <details><summary>What if my company isn’t listed?<span><svg class="i"><use href="#plus"/></svg></span></summary><p>Search for your workplace, and if it isn’t on Rate’O yet, you can add it and connect with others in your organisation.</p></details>
+  <details><summary>I’m an employer. How do I get started?<span><svg class="i"><use href="#plus"/></svg></span></summary><p>Create an account at app.rateo.ng, set up your company and post your roles. Candidates can then see your employer profile and reviews.</p></details>
+  <details><summary>Where can I use Rate’O?<span><svg class="i"><use href="#plus"/></svg></span></summary><p>On the App Store and Google Play, and on the web at app.rateo.ng.</p></details>
+ </div>
+</div></section>
+
+<!-- DOWNLOAD + CONTACT -->
+<section id="download"><div class="w">
+ <div class="dl">
+  <div class="dl-copy">
+   <span class="eye">Download</span>
+   <h2>Rate’O is live. Get the app today.</h2>
+   <p>Discover workplaces, leave honest reviews and swipe to your next job.</p>
+   <div class="stores">
+    <a class="store mag" href="https://apps.apple.com/ng/app/rateo/id6745558274" target="_blank" rel="noopener"><svg class="i"><use href="#apple"/></svg><span><small>Download on the</small>App Store</span></a>
+    <a class="store mag" href="https://play.google.com/store/apps/details?id=com.rateo.mobile" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg><span><small>Get it on</small>Google Play</span></a>
+   </div>
+   <a class="web-link" href="https://app.rateo.ng/login">Or continue on the web <svg class="i"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="dl-vis" aria-hidden="true">
+   <div class="phone sm tilt" data-tilt><div class="scr gr-scr">
+    <div class="dl-logo"><svg><use href="#logo"/></svg>Rate’O</div>
+    <div class="dl-t">Rate and be<br><b>Rated Fairly</b></div>
+    <img src="https://framerusercontent.com/images/KFBt8e9u5VLvZdumz5lQsYQ8.png" alt="" loading="lazy" onerror="this.remove()">
+   </div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="contact" class="alt round"><div class="w contact">
+ <div>
+  <span class="eye rev">Contact</span>
+  <h2 class="rev" style="--d:.06s">Let’s talk</h2>
+  <p class="sub rev" style="--d:.12s">Questions, partnerships or feedback? Send us a note.</p>
+  <ul class="cinfo rev" style="--d:.18s">
+   <li><svg class="i"><use href="#mail"/></svg><a href="mailto:e.anderson1984@yahoo.com">e.anderson1984@yahoo.com</a></li>
+  </ul>
+  <div class="soc-row rev" style="--d:.22s">
+   <a href="https://x.com/Rateoafrica" aria-label="Rate’O on X" target="_blank" rel="noopener"><svg class="i"><use href="#xx"/></svg></a>
+   <a href="https://www.instagram.com/rateoafric" aria-label="Rate’O on Instagram" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg></a>
+   <a href="https://www.facebook.com/share/12FEHJmBt6x/" aria-label="Rate’O on Facebook" target="_blank" rel="noopener"><svg class="i"><use href="#fb"/></svg></a>
+   <a href="https://www.tiktok.com/@rateoafrica" aria-label="Rate’O on TikTok" target="_blank" rel="noopener"><svg class="i"><use href="#tt"/></svg></a>
+  </div>
+ </div>
+ <form class="cform rev" style="--d:.1s" id="cform" novalidate>
+  <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Ada Obi"></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+  <label>Message<textarea name="msg" rows="4" required placeholder="How can we help?"></textarea></label>
+  <button class="btn" type="submit">Send message <svg class="i"><use href="#send"/></svg></button>
+  <p class="form-note" id="formNote" role="status"></p>
+ </form>
+</div></section>
+
+</main>
+
+<footer>
+ <div class="mega rev" aria-hidden="true">Rate’O</div>
+ <div class="w foot">
+  <div class="foot-brand"><a class="logo" href="#home"><svg><use href="#logo"/></svg>Rate’O</a><p>Revolutionising trust in the job market.</p></div>
+  <nav class="foot-links" aria-label="Footer"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a><a href="#download">Download</a><a href="https://app.rateo.ng/login">Log in</a><a href="https://rateo.ng/privacy-policy">Privacy policy</a></nav>
+  <span class="copy">© 2026 Rateo Technologies</span>
+ </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top" hidden><svg class="i"><use href="#up"/></svg></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="hero3d.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
