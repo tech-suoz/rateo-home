@@ -419,3 +419,86 @@
     note.textContent = 'Opening your email app. If nothing opens, write to e.anderson1984@yahoo.com.'; note.classList.add('ok'); form.reset();
   });
 })();
+
+/* ===== APP RAIN ===== */
+(function(){
+  const plane=document.getElementById('rainPlane'); if(!plane) return;
+  const st='<u>★</u>';
+  const S=[
+   ()=>'<small>Hello, John</small><h6>Discover workplaces</h6><div class="row"><i class="av">GL</i><div><b>Greenfield Logistics</b><span>Lagos</span></div><em class="rt">4.8</em></div><div class="row"><i class="av o">BF</i><div><b>Brightpath Finance</b><span>Abuja</span></div><em class="rt">4.7</em></div><div class="row"><i class="av">NH</i><div><b>Nova Health</b><span>Ibadan</span></div><em class="rt">4.6</em></div><div class="row"><i class="av o">KT</i><div><b>Kora Tech</b><span>Lagos</span></div><em class="rt">4.5</em></div>',
+   ()=>'<small>Company score</small><div class="big">4.8</div><div class="st5">★★★★★</div><div class="bar"><i style="width:96%"></i></div><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:92%"></i></div><div class="bar"><i style="width:80%"></i></div><div class="btn9">Write a review</div>',
+   ()=>'<h6>Swipe to find jobs</h6><div class="jc"><i class="av" style="width:34px;height:34px;font-size:11px;border-radius:11px">KT</i><b style="font-size:12px">Software Engineer</b><span style="opacity:.6">Kora Technologies · Lagos</span><div><span class="chip">Full-time</span><span class="chip">Hybrid</span><span class="chip">4.7 rated</span></div><b style="margin-top:auto;color:#B86200">₦600,000/month</b></div><div style="display:flex;gap:14px;justify-content:center"><span class="av" style="width:30px;height:30px;border-radius:50%;background:#fff;color:#141414">✕</span><span class="av o" style="width:30px;height:30px;border-radius:50%">✓</span></div>',
+   ()=>'<small>Step 2 of 4</small><h6 style="font-size:13px">How would you rate Career Growth?</h6><div class="st5" style="margin:10px 0;font-size:22px">★★★★'+st+'</div><div class="bar"><i style="width:80%"></i></div><small style="text-align:center">Fully anonymous</small><div class="btn9 o">Submit anonymously</div>',
+   ()=>'<h6>Latest reviews</h6><div class="bub"><em>★★★★★</em>Supportive team, clear goals and managers who listen.</div><div class="bub"><em>★★★★☆</em>Salaries on time, every time. Great culture.</div><div class="bub"><em>★★★★★</em>Real growth and mentorship from day one.</div><div class="bub"><em>★★★★☆</em>Flexible hours and honest leadership.</div>',
+   ()=>'<div class="circ">⚡</div><h6 style="text-align:center;font-size:16px">It’s a match!</h6><small style="text-align:center">Operations Lead · Abuja</small><div class="row"><i class="av o">BF</i><div><b>Brightpath Finance</b><span>Rated 4.7 by staff</span></div></div><div class="btn9 o">View role</div>',
+   ()=>'<h6>Sign up</h6><small>Create your account</small><div class="row"><div><span>First name</span><b>Ada</b></div></div><div class="row"><div><span>Email</span><b>ada@example.com</b></div></div><div class="row"><div><span>Password</span><b>••••••••</b></div></div><div class="bar"><i style="width:85%"></i></div><div class="btn9">Register</div>',
+   ()=>'<small>Top candidate</small><div style="display:flex;gap:8px;align-items:center"><i class="av o" style="width:34px;height:34px;border-radius:50%;font-size:11px">AO</i><div><b style="font-size:11px">Adaeze O.</b><br><span style="opacity:.6">Product Manager</span></div></div><div class="st5" style="justify-content:flex-start">★★★★★</div><div class="bar"><i style="width:94%"></i></div><div class="bar"><i style="width:86%"></i></div><div><span class="chip">Verified</span><span class="chip">6 yrs</span></div><div class="btn9 o">Message</div>'
+  ];
+  const IMG=['KFBt8e9u5VLvZdumz5lQsYQ8','76vVJb68x4JA2wao4kWbzgNfU','e0eTfgFjuGG98AJJvBMucWQAwQ','1HRglnV3DNGzEkn0bagGgDGtE','Cu5hjKyGPDZf09Ed92BkiwobI'];
+  const COLS=window.innerWidth<760?5:7, PER=6;
+  const cols=[];
+  for(let c=0;c<COLS;c++){
+    const col=document.createElement('div'); col.className='rn-c';
+    const tr=document.createElement('div'); tr.className='rn-t';
+    let html='';
+    for(let rep=0;rep<2;rep++) for(let k=0;k<PER;k++){
+      const n=(c*3+k*5+(c%2?2:0))%S.length;
+      const real=((c+k)%3===0)?IMG[(c+k)%IMG.length]:null;
+      html+='<div class="rp"><div class="rp-s'+(n%2?' g':'')+'">'+S[n]()+(real?'<img alt="" loading="lazy" src="https://framerusercontent.com/images/'+real+'.png?width=440&height=956" onerror="this.remove()">':'')+'</div></div>';
+    }
+    tr.innerHTML=html; col.appendChild(tr); plane.appendChild(col);
+    cols.push({tr,dir:c%2?1:-1,sp:22+((c*7)%5)*7,y:0,h:0});
+  }
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function measure(){cols.forEach(o=>{o.h=o.tr.scrollHeight/2; if(o.dir>0&&!o.y)o.y=-o.h;});}
+  measure(); addEventListener('resize',measure); addEventListener('load',measure);
+  let vis=false,last=0,lastSY=scrollY,boost=0;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting; if(vis){last=performance.now();loop();}},{rootMargin:'100px'}).observe(document.getElementById('rain'));
+  function loop(t){
+    if(!vis||reduce) return;
+    t=t||performance.now(); const dt=Math.min(.05,(t-last)/1000); last=t;
+    const v=scrollY-lastSY; lastSY=scrollY; boost+=(Math.min(Math.abs(v),60)*9-boost)*.08;
+    cols.forEach(o=>{
+      if(!o.h) return;
+      o.y+=o.dir*(o.sp+boost)*dt;
+      if(o.dir<0&&o.y<=-o.h) o.y+=o.h;
+      if(o.dir>0&&o.y>=0) o.y-=o.h;
+      o.tr.style.transform='translate3d(0,'+o.y.toFixed(1)+'px,0)';
+    });
+    requestAnimationFrame(loop);
+  }
+})();
+
+/* ===== NEW SECTIONS ===== */
+(function(){
+  const $=s=>document.querySelector(s);
+  /* ROI calculator */
+  const sal=$('#rSal'); if(sal){
+    const hir=$('#rHir'),bad=$('#rBad'),cst=$('#rCst');
+    const fmt=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+    const short=n=>n>=1e9?'₦'+(n/1e9).toFixed(2)+'B':fmt(n);
+    let shownT=0,shownS=0,raf;
+    function fill(el){el.style.setProperty('--v',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+    function calc(){
+      [sal,hir,bad,cst].forEach(fill);
+      $('#oSal').textContent=fmt(+sal.value);$('#oHir').textContent=hir.value;
+      $('#oBad').textContent=bad.value+'%';$('#oCst').textContent=cst.value+'%';
+      const tot=hir.value*(bad.value/100)*sal.value*(cst.value/100), save=tot*.25;
+      $('#roiBar').style.width=Math.min(100,(bad.value/100*cst.value/100)/.3*100)+'%';
+      cancelAnimationFrame(raf);
+      const t0=performance.now(),a=shownT,b=shownS;
+      (function step(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);
+        shownT=a+(tot-a)*e;shownS=b+(save-b)*e;
+        $('#roiTot').textContent=short(shownT);$('#roiSave').textContent=short(shownS)+' a year';
+        if(k<1)raf=requestAnimationFrame(step)})(t0);
+    }
+    [sal,hir,bad,cst].forEach(e=>e.addEventListener('input',calc));calc();
+  }
+  /* sticky mobile bar */
+  const mb=$('#mbar'); if(mb){
+    const dl=$('#download'),hero=$('#home');let dlVis=false;
+    if(dl)new IntersectionObserver(e=>{dlVis=e[0].isIntersecting;upd()}).observe(dl);
+    function upd(){const on=innerWidth<=760&&scrollY>innerHeight*.9&&!dlVis;mb.classList.toggle('on',on);mb.setAttribute('aria-hidden',on?'false':'true');mb.querySelector('a').tabIndex=on?0:-1}
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+})();
