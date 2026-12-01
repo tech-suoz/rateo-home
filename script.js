@@ -42,12 +42,14 @@
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   var navLinks = $$('.links a');
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id); }); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'features', 'how-it-works', 'reviews', 'faq'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+  var spyIds = ['home', 'features', 'how-it-works', 'reviews', 'faq'], spyT = 0;
+  function spyNav() {
+    spyT = 0; var cur = 'home', line = window.innerHeight * 0.45;
+    spyIds.forEach(function (id) { var s = document.getElementById(id); if (s && s.getBoundingClientRect().top <= line) cur = id; });
+    navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
   }
+  window.addEventListener('scroll', function () { if (!spyT) spyT = requestAnimationFrame(spyNav); }, { passive: true });
+  window.addEventListener('resize', spyNav); spyNav();
 
   /* ---------- photos (real site assets, with initials fallback) ---------- */
   var PH = ['dnwJuU8LDtOoTX4DrVuPoBZVvg.jpg', '83PWDtpiQ4vhEVumyJ4AF9UzF8I.jpg', 'trWOLPHCiku59hmRtZXVezCo.jpg', '4Uvw3vM4y8XQJ0ZYVYCUfqmmHU.jpg', 'RaoEc7u0UdAPj6MsTknYutSTGiA.jpg', '59lyUmHEtvVk2oME8iGNa00ZUs.jpg', 'rC79AQJgp38MrAh71LClFOBLW4.jpg', '4MgdAXgnujtsWnX5B5lyz0a7Xc.jpg'];

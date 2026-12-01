@@ -787,3 +787,15 @@ footer .logo .lgf,.pre .lgf{color:var(--cream)}
 .stage-in{width:100%}
 @media (max-width:400px){#howGrid{grid-template-columns:minmax(0,1fr)}}
 .stage-in{grid-template-columns:minmax(0,1fr)}
+
+/* copy update */
+.plans.two{grid-template-columns:repeat(2,1fr);max-width:900px;margin-inline:auto}
+.plans.two .pr span{font-weight:700;font-size:15px}
+.why-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.why .ticks,#why .ticks{margin-top:22px}
+.fqt{margin-bottom:18px;max-width:100%}
+.fqt button{flex:1 1 auto}
+@media (max-width:760px){.plans.two{grid-template-columns:1fr;max-width:520px}.why-cta .btn{flex:1 1 100%;justify-content:center}}
+
+.hero h1{font-size:clamp(38px,5.3vw,68px)}
+.hero h1{font-size:clamp(34px,4.4vw,62px)}
