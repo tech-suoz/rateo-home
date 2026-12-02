@@ -31,7 +31,7 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
-  var burger = $('#burger'), menu = $('#menu');
+  var burger = $('#burger'), menu = $('div#menu');
   function setMenu(open) {
     menu.hidden = !open; burger.setAttribute('aria-expanded', open);
     burger.innerHTML = svgUse(open ? 'x' : 'menu');
@@ -41,12 +41,22 @@
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  var navLinks = $$('.links a');
-  var spyIds = ['home', 'features', 'how-it-works', 'reviews', 'faq'], spyT = 0;
+  var helpDd = $('#helpDd'), helpBtn = $('#helpBtn'), helpMenu = $('#helpMenu');
+  function setHelp(open) { helpMenu.hidden = !open; helpBtn.setAttribute('aria-expanded', open); helpDd.classList.toggle('open', open); }
+  helpBtn.addEventListener('click', function (e) { e.stopPropagation(); setHelp(helpMenu.hidden); });
+  helpDd.addEventListener('mouseenter', function () { if (window.matchMedia('(hover:hover)').matches) setHelp(true); });
+  helpDd.addEventListener('mouseleave', function () { if (window.matchMedia('(hover:hover)').matches) setHelp(false); });
+  document.addEventListener('click', function (e) { if (!helpDd.contains(e.target)) setHelp(false); });
+  $$('a', helpMenu).forEach(function (a) { a.addEventListener('click', function () { setHelp(false); }); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setHelp(false); });
+
+  var navLinks = $$('.links a[href^="#"]');
+  var spyIds = ['home', 'features', 'faq', 'contact'], spyT = 0;
   function spyNav() {
     spyT = 0; var cur = 'home', line = window.innerHeight * 0.45;
     spyIds.forEach(function (id) { var s = document.getElementById(id); if (s && s.getBoundingClientRect().top <= line) cur = id; });
-    navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+    navLinks.forEach(function (a) { var h = a.getAttribute('href'); a.classList.toggle('on', h === '#' + cur && !a.closest('.dd-m')); });
+    helpBtn.classList.toggle('on', cur === 'faq' || cur === 'contact');
   }
   window.addEventListener('scroll', function () { if (!spyT) spyT = requestAnimationFrame(spyNav); }, { passive: true });
   window.addEventListener('resize', spyNav); spyNav();
@@ -417,8 +427,8 @@
     note.className = 'form-note';
     if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = 'Please enter your name, a valid email and a message.'; note.classList.add('err'); return; }
     var body = msg + '\n\nFrom: ' + name + ' <' + email + '>';
-    window.location.href = 'mailto:e.anderson1984@yahoo.com?subject=' + encodeURIComponent('Message from ' + name + ' via rateo.ng') + '&body=' + encodeURIComponent(body);
-    note.textContent = 'Opening your email app. If nothing opens, write to e.anderson1984@yahoo.com.'; note.classList.add('ok'); form.reset();
+    window.location.href = 'mailto:rateoofficial@gmail.com?subject=' + encodeURIComponent('Message from ' + name + ' via rateo.ng') + '&body=' + encodeURIComponent(body);
+    note.textContent = 'Opening your email app. If nothing opens, write to rateoofficial@gmail.com.'; note.classList.add('ok'); form.reset();
   });
 })();
 
